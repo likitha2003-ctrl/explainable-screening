@@ -1,0 +1,39 @@
+[project]
+name = "explainable-screening"
+version = "0.1.0"
+description = "Explainable model of high depression-questionnaire scores in NHANES 2021-2023"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas",
+    "scikit-learn",
+    "xgboost",
+    "shap",
+    "fairlearn",
+    "matplotlib",
+    "jinja2",
+    "httpx",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/explainable_screening"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

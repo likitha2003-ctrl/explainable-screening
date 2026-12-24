@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Depression questionnaire scores in NHANES: model report</title>
+<style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#20201e;background:#fcfcfa}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid #dddcd6}
+img{max-width:100%}.note{border:1px solid #c9b98a;background:#fbf5e3;padding:12px 16px;border-radius:6px}
+.scroll{overflow-x:auto}
+</style></head><body>
+<h1>Who scored high on a depression questionnaire?</h1>
+<p class="note">This is a study of old survey answers. It does not diagnose, screen or advise anyone, and there is no form to check yourself.</p>
+<p>{{ s.explore.complete_adults }} adults answered all nine questions. {{ s.explore.scored_10_plus }} of them ({{ '%.1f' % (100*s.explore.share_10_plus) }}%) scored 10 or more. These are unweighted sample figures, not US population estimates.</p>
+<h2>Two models on the same unseen test set</h2>
+<div class="scroll"><table><tr><th>Model</th><th>ROC AUC</th><th>95% interval</th><th>PR AUC</th><th>Calibration error</th></tr>
+{% for name, m in s.test.items() %}<tr><td>{{ name }}{% if name == s.chosen %} (chosen){% endif %}</td><td>{{ '%.3f' % m.roc_auc }}</td><td>{{ '%.3f' % m.roc_auc_ci[0] }} to {{ '%.3f' % m.roc_auc_ci[1] }}</td><td>{{ '%.3f' % m.pr_auc }}</td><td>{{ '%.3f' % m.calibration_error }}</td></tr>{% endfor %}</table></div>
+<p>Guessing at random gives a ROC AUC of 0.5 and a PR AUC of {{ '%.3f' % s.test[s.chosen].pr_auc_baseline }}.</p>
+<img src="calibration.png" alt="Calibration plot for both models">
+<h2>Does it work equally well for everyone?</h2>
+<div class="scroll"><table><tr><th>Group</th><th>People</th><th>Scored 10+</th><th>ROC AUC</th><th>Found</th><th>False alarms</th></tr>
+{% for g in groups %}<tr><td>{{ g.group }}: {{ g.level }}</td><td>{{ g.n }}</td><td>{{ g.scored_10_plus }}</td><td>{{ '%.3f' % g.auc }} ({{ '%.2f' % g.auc_low }} to {{ '%.2f' % g.auc_high }})</td><td>{{ '%.0f' % (100*g.found) }}%</td><td>{{ '%.0f' % (100*g.false_alarm) }}%</td></tr>{% endfor %}</table></div>
+<img src="groups.png" alt="ROC AUC by group with intervals">
+<h2>What the model leans on</h2><img src="importance.png" alt="Average SHAP size for each question">
+<h2>Three individual predictions</h2>
+{% for c in s.cases %}<h3>{{ c.case|capitalize }}: {{ '%.0f' % (100*c.predicted) }}%</h3><p>This person {{ 'did' if c.scored_10_plus else 'did not' }} score 10 or more.</p>
+<ul>{% for d in c.drivers %}<li>{{ d.feature }} = {{ d.value }}: pushed the prediction {{ 'up' if d.push > 0 else 'down' }} ({{ '%+.2f' % d.push }} log-odds)</li>{% endfor %}</ul>{% endfor %}
+<p>SHAP describes the model, not causes. Everyone was surveyed once, so nothing here shows that one thing leads to another.</p>
+<p>Data: NHANES August 2021 to August 2023, US Centers for Disease Control and Prevention.</p>
+</body></html>

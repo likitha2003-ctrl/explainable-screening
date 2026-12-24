@@ -1,0 +1,16 @@
+,mean_abs_shap
+age,0.3031279
+income_ratio,0.29637042
+sleep_weekday,0.18635897
+marital,0.18613365
+moderate_min_week,0.17812943
+sex,0.09408059
+vigorous_min_week,0.07635639
+smoking,0.07258947
+sedentary_min_day,0.070308805
+sleep_weekend,0.05295457
+drink_days_year,0.051838648
+drinks_per_day,0.047279947
+education,0.03921647
+sleep_gap,0.037207548
+household_size,0.03582625

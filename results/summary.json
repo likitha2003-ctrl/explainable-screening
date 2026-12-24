@@ -1,0 +1,170 @@
+{
+  "explore": {
+    "questionnaire_records": 6337,
+    "complete_adults": 5455,
+    "scored_10_plus": 723,
+    "share_10_plus": 0.13253895508707608,
+    "items_with_code_7_or_9": 74,
+    "missing_share": {
+      "income_ratio": 0.12062328139321724,
+      "marital": 0.045646196150320804,
+      "education": 0.04527956003666361,
+      "sleep_gap": 0.013015582034830431,
+      "sleep_weekday": 0.009899175068744272,
+      "sleep_weekend": 0.009715857011915673,
+      "drinks_per_day": 0.008982584784601283,
+      "moderate_min_week": 0.007882676443629697,
+      "sedentary_min_day": 0.006416131989000917,
+      "vigorous_min_week": 0.005499541704857928,
+      "drink_days_year": 0.004766269477543538,
+      "smoking": 0.0016498625114573786,
+      "household_size": 0.0,
+      "age": 0.0,
+      "sex": 0.0
+    },
+    "missing_income_by_age": {
+      "(17, 34]": 0.130327868852459,
+      "(34, 49]": 0.12235067437379576,
+      "(49, 64]": 0.10420841683366733,
+      "(64, 120]": 0.12705882352941175
+    }
+  },
+  "train_rows": 4091,
+  "test_rows": 1364,
+  "cross_validation": {
+    "Logistic regression": {
+      "auc_mean": 0.7078588459405948,
+      "auc_sd": 0.01466103778315313
+    },
+    "XGBoost": {
+      "auc_mean": 0.7328898956680907,
+      "auc_sd": 0.017694636454374323
+    }
+  },
+  "chosen": "XGBoost",
+  "threshold": 0.24084862455838585,
+  "test": {
+    "Logistic regression": {
+      "roc_auc": 0.7201561719198778,
+      "roc_auc_ci": [
+        0.6805300889641736,
+        0.7584335410581241
+      ],
+      "pr_auc": 0.2800312289789022,
+      "pr_auc_baseline": 0.13269794721407624,
+      "brier": 0.10660467105349364,
+      "brier_baseline": 0.11508920201924648,
+      "calibration_error": 0.014844811862649807
+    },
+    "XGBoost": {
+      "roc_auc": 0.7345310872722688,
+      "roc_auc_ci": [
+        0.693795662807203,
+        0.7711325698312818
+      ],
+      "pr_auc": 0.31207885719350303,
+      "pr_auc_baseline": 0.13269794721407624,
+      "brier": 0.10417106002569199,
+      "brier_baseline": 0.11508920201924648,
+      "calibration_error": 0.017061260373186855
+    }
+  },
+  "cases": [
+    {
+      "case": "lowest prediction",
+      "predicted": 0.020977521315217018,
+      "scored_10_plus": false,
+      "drivers": [
+        {
+          "feature": "income_ratio",
+          "value": "5.0",
+          "push": -0.4455779194831848
+        },
+        {
+          "feature": "age",
+          "value": "73.0",
+          "push": -0.40221211314201355
+        },
+        {
+          "feature": "moderate_min_week",
+          "value": "125.0",
+          "push": -0.20075251162052155
+        },
+        {
+          "feature": "marital",
+          "value": "partnered",
+          "push": -0.16061392426490784
+        },
+        {
+          "feature": "sleep_weekday",
+          "value": "8.0",
+          "push": -0.15923726558685303
+        }
+      ]
+    },
+    {
+      "case": "middle prediction",
+      "predicted": 0.10300719738006592,
+      "scored_10_plus": true,
+      "drivers": [
+        {
+          "feature": "age",
+          "value": "74.0",
+          "push": -0.3900551497936249
+        },
+        {
+          "feature": "income_ratio",
+          "value": "1.8",
+          "push": 0.3537027835845947
+        },
+        {
+          "feature": "smoking",
+          "value": "current",
+          "push": 0.1869763731956482
+        },
+        {
+          "feature": "moderate_min_week",
+          "value": "840.0",
+          "push": -0.1747056096792221
+        },
+        {
+          "feature": "sleep_weekday",
+          "value": "7.0",
+          "push": -0.1553029865026474
+        }
+      ]
+    },
+    {
+      "case": "highest prediction",
+      "predicted": 0.6046661138534546,
+      "scored_10_plus": true,
+      "drivers": [
+        {
+          "feature": "sleep_weekday",
+          "value": "4.0",
+          "push": 0.767704963684082
+        },
+        {
+          "feature": "income_ratio",
+          "value": "0.68",
+          "push": 0.4224187135696411
+        },
+        {
+          "feature": "sleep_weekend",
+          "value": "4.0",
+          "push": 0.3091360926628113
+        },
+        {
+          "feature": "smoking",
+          "value": "current",
+          "push": 0.2919614315032959
+        },
+        {
+          "feature": "marital",
+          "value": "never",
+          "push": 0.15405915677547455
+        }
+      ]
+    }
+  ]
+}
